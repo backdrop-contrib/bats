@@ -1,0 +1,5 @@
+type = theme
+name = Bats
+description = A novelty theme full of bats, with a dark night-sky look. A subtheme of Opera.
+backdrop = 1.x
+base theme = opera

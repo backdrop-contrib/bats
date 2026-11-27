@@ -41,6 +41,7 @@ function bats_palette() {
     'color-card-bg'      => '#151b3d',
     'color-page-bg'      => '#0d1229',
     'color-page-text'    => '#ecebf5',
+    'color-bats'         => '#5a63ad',
 
     'color-block-1'      => '#0b1026',
     'color-block-2'      => '#1b1f4b',
@@ -71,7 +72,7 @@ function bats_design_tokens_info_alter(array &$info, $theme_name) {
 
   $palette = bats_palette();
 
-  $info['groups']['page'] = t('Page Background & Text');
+  $info['groups']['page'] = t('Page Background, Text & Bats');
   $info['tokens']['color-page-bg'] = array(
     'label'   => t('Page background'),
     'type'    => 'color',
@@ -82,6 +83,12 @@ function bats_design_tokens_info_alter(array &$info, $theme_name) {
     'label'   => t('Page text'),
     'type'    => 'color',
     'default' => $palette['color-page-text'],
+    'group'   => 'page',
+  );
+  $info['tokens']['color-bats'] = array(
+    'label'   => t('Bat color'),
+    'type'    => 'color',
+    'default' => $palette['color-bats'],
     'group'   => 'page',
   );
 

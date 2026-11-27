@@ -1,0 +1,23 @@
+/**
+ * @file
+ * Bats: the dark foundation. Opera's pages are light and several surfaces are
+ * mixed from --color-primary and white, so Bats sets the page colors and the
+ * surfaces that Opera's CSS derives or hardcodes.
+ *
+ * Colors come from tokens (see bats-variables.css and template.php), not from
+ * values written here.
+ */
+
+:root {
+  /* Opera mixes this from the primary color and white, which is nearly white
+   * for a dark primary. Mix it with white the other way round: a lighter
+   * slate than the page, for borders, hover states and sidebars. */
+  --color-surface-mid: color-mix(in srgb, white 14%, var(--color-primary, #0b1026));
+
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-page-bg, #0d1229);
+  color: var(--color-page-text, #ecebf5);
+}

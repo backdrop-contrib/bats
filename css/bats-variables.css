@@ -1,0 +1,75 @@
+/*
+ * Default CSS custom property values for Bats (the Midnight Cave palette).
+ *
+ * Fallback for when the Design Tokens module is not active. When it is, it
+ * removes this file and Opera's opera-variables.css and injects a :root {}
+ * block with the configured values.
+ *
+ * These values must match bats_palette() in template.php.
+ */
+
+:root {
+  --font-heading: 'Bangers', cursive;
+
+  --color-primary:      #0b1026;
+  --color-primary-text: #ecebf5;
+  --color-primary-link: #f2e6b1;
+  --color-secondary:    #ff7a3d;
+
+  --color-header-bg:    #0b1026;
+  --color-header-text:  #ecebf5;
+
+  --color-hero:         #1b1f4b;
+  --color-hero-text:    #ecebf5;
+  --color-hero-link:    #f2e6b1;
+
+  --button-bg:          #ff7a3d;
+  --button-text:        #0b1026;
+  --button-bg-hover:    #ff9560;
+
+  --link-color:          #f2e6b1;
+  --link-color-hover:    #ff9560;
+  --link-color-visited:  #c3a6ff;
+  --link-color-inverted: #f2e6b1;
+  --color-text-inverted: #ecebf5;
+
+  --color-card-bg:      #151b3d;
+  --color-page-bg:      #0d1229;
+  --color-page-text:    #ecebf5;
+
+  --color-block-1:      #0b1026;
+  --color-block-1-text: #ecebf5;
+  --color-block-1-link: #f2e6b1;
+
+  --color-block-2:      #1b1f4b;
+  --color-block-2-text: #ecebf5;
+  --color-block-2-link: #f2e6b1;
+
+  --color-block-3:      #2a1c4e;
+  --color-block-3-text: #ecebf5;
+  --color-block-3-link: #f2e6b1;
+
+  --color-block-4:      #14323f;
+  --color-block-4-text: #ecebf5;
+  --color-block-4-link: #f2e6b1;
+
+  --color-block-5:      #3a1f2e;
+  --color-block-5-text: #ecebf5;
+  --color-block-5-link: #f2e6b1;
+
+  --color-block-6:      #2b2f5e;
+  --color-block-6-text: #ecebf5;
+  --color-block-6-link: #f2e6b1;
+
+  --color-block-7:      #14382f;
+  --color-block-7-text: #ecebf5;
+  --color-block-7-link: #f2e6b1;
+
+  --color-block-8:      #4a3512;
+  --color-block-8-text: #ecebf5;
+  --color-block-8-link: #f2e6b1;
+
+  --color-block-9:      #171320;
+  --color-block-9-text: #ecebf5;
+  --color-block-9-link: #f2e6b1;
+}

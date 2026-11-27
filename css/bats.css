@@ -27,3 +27,368 @@ body {
 .view-promoted-cards .views-grid-box {
   background-color: color-mix(in srgb, white 7%, var(--color-card-bg, #151b3d));
 }
+
+/* ==========================================================================
+ * Dark sweep: Opera hardcodes light-mode colors, and uses --color-primary
+ * (midnight, nearly the page color) for text, borders and markers. These
+ * rules replace them. Each group follows the Opera stylesheet it overrides.
+ * ========================================================================== */
+
+:root {
+  /* Opera's --color-primary is for backgrounds. On the dark page, markers and
+   * borders use the accent and text uses the link color. */
+  --bats-accent: var(--color-secondary, #ff7a3d);
+  --bats-text-link: var(--link-color, #f2e6b1);
+  --bats-muted: color-mix(in srgb, var(--color-page-text, #ecebf5) 68%, var(--color-page-bg, #0d1229));
+  --bats-raised: color-mix(in srgb, white 7%, var(--color-card-bg, #151b3d));
+  --bats-wash: rgba(255, 255, 255, 0.06);
+  --bats-line: rgba(255, 255, 255, 0.12);
+
+  /* Admin-only controls stay neutral, per Opera's DESIGN.md: cool grays. */
+  --bats-control-border: #555a70;
+  --bats-control-border-hover: #8a8fa8;
+  --bats-control-text: #c9c9d6;
+}
+
+/* base.css */
+body {
+  color: var(--color-page-text, #ecebf5);
+}
+blockquote {
+  border-inline-start-color: var(--bats-accent);
+  background-color: var(--bats-wash);
+  color: var(--color-page-text, #ecebf5);
+}
+[dir="rtl"] blockquote {
+  border-right-color: var(--bats-accent);
+}
+blockquote::before {
+  color: var(--bats-accent);
+}
+blockquote cite,
+.submitted-by,
+.submitted {
+  color: var(--bats-muted);
+}
+pre,
+code {
+  color: var(--color-page-text, #ecebf5);
+}
+pre code {
+  border-inline-start-color: var(--bats-accent);
+  background: var(--bats-wash);
+}
+td {
+  border-color: var(--bats-line);
+}
+th {
+  border-right-color: var(--bats-line);
+  border-bottom-color: var(--bats-accent);
+}
+th:last-child {
+  border-right-color: var(--bats-line);
+}
+table [aria-sort="descending"] a:after {
+  border-top-color: var(--color-page-text, #ecebf5);
+}
+table [aria-sort="ascending"] a:after {
+  border-bottom-color: var(--color-page-text, #ecebf5);
+}
+fieldset {
+  border-color: var(--bats-line);
+}
+
+/* component/fieldset.css, details.css */
+fieldset {
+  border: 1px solid var(--bats-line);
+  border-top: 3px solid var(--bats-accent);
+}
+fieldset .fieldset-legend {
+  border-bottom-color: var(--bats-line);
+}
+.js fieldset.collapsible .fieldset-legend a:before,
+details > summary:before {
+  border-top-color: var(--bats-accent);
+}
+details {
+  border: 1px solid var(--bats-line);
+  border-top: 3px solid var(--bats-accent);
+}
+details > summary {
+  color: var(--bats-text-link);
+}
+details[open] > summary {
+  border-bottom-color: var(--bats-line);
+}
+
+/* component/admin-tabs.css */
+ul.primary li a,
+ul.primary li a:visited,
+ul.primary li a:hover,
+ul.primary li.active a,
+ul.secondary li a,
+.expand-dropdown-tabs-control {
+  border-color: var(--bats-control-border);
+  color: var(--bats-control-text);
+}
+ul.primary li a:hover,
+ul.primary li a:focus,
+ul.secondary li a:hover,
+ul.secondary li a:focus {
+  background: var(--bats-raised);
+  border-color: var(--bats-control-border-hover);
+  color: #ffffff;
+}
+ul.primary li.active a,
+ul.primary li a.active,
+ul.secondary li.active a,
+ul.secondary li.active a.active {
+  background: var(--color-page-text, #ecebf5);
+  border-color: var(--color-page-text, #ecebf5);
+  color: var(--color-page-bg, #0d1229);
+}
+.responsive-tabs-mobile.expand-dropdown-tabs .expand-dropdown-tabs-label,
+.responsive-tabs-mobile.expand-dropdown-tabs:hover .expand-dropdown-tabs-label {
+  background: var(--color-card-bg, #151b3d);
+}
+.expand-dropdown-tabs ul.responsive-tabs-dropdown li a,
+.responsive-tabs-mobile ul.primary li {
+  border-color: var(--bats-line);
+}
+.responsive-tabs-after .expand-dropdown-tabs-control {
+  border-left-color: var(--bats-control-border);
+}
+
+/* component/backdrop-form.css. color-scheme: dark gives inputs a dark
+ * background; selects set a white one. */
+.form-required {
+  color: #ff6b6b;
+}
+select.form-select {
+  background-color: var(--color-card-bg, #151b3d);
+  color: var(--color-page-text, #ecebf5);
+}
+select.form-select:hover {
+  border-color: var(--bats-control-border-hover);
+}
+select.form-select:focus {
+  border-color: var(--bats-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--bats-accent) 30%, transparent);
+}
+
+/* skin.css buttons: Opera's outline buttons use --color-primary for text,
+ * border and hover background, which is invisible here. */
+a:active {
+  background: var(--bats-wash);
+}
+input.form-submit,
+button.form-submit,
+.button,
+.button:link,
+.button:visited {
+  color: var(--bats-accent);
+  border-color: var(--bats-accent);
+}
+input.form-submit:hover,
+input.form-submit:focus,
+button.form-submit:hover,
+button.form-submit:focus,
+.button:hover,
+.button:focus {
+  color: var(--button-text, #0b1026);
+  background: var(--bats-accent);
+}
+
+/* component/book.css */
+.book-navigation,
+.block-book-navigation .block-title {
+  border-color: var(--bats-accent);
+}
+.block-book-navigation .block-title a.book-title {
+  color: var(--bats-text-link);
+}
+.block-book-navigation .menu > li {
+  border-bottom-color: var(--bats-line);
+}
+.block-book-navigation .menu.is-collapsible .book-toggle:hover,
+.block-book-navigation .menu.is-collapsible .book-toggle:focus {
+  background: var(--bats-wash);
+}
+.block-book-navigation .menu a:hover,
+.block-book-navigation .menu a:focus {
+  background-color: var(--bats-wash);
+  border-inline-start-color: var(--bats-accent);
+}
+.block-book-navigation .menu a.active {
+  border-inline-start-color: var(--bats-accent);
+  background-color: var(--bats-wash);
+  color: var(--bats-text-link);
+}
+.block-book-navigation .menu ul a {
+  color: var(--bats-muted);
+}
+.block-book-navigation .menu ul a:hover,
+.block-book-navigation .menu ul a:focus,
+.block-book-navigation .menu ul a.active {
+  color: var(--bats-text-link);
+}
+.book-pager .up a,
+.book-pager .up a:link,
+.book-pager .up a:visited {
+  color: var(--bats-muted);
+}
+.book-pager .up a:hover,
+.book-pager .up a:focus {
+  color: var(--color-page-text, #ecebf5);
+}
+.links.inline:has(> li.book-add-child) a,
+.links.inline:has(> li.book-add-child) a:link,
+.links.inline:has(> li.book-add-child) a:visited,
+.links.inline:has(> li.book-view) a,
+.links.inline:has(> li.book-view) a:link,
+.links.inline:has(> li.book-view) a:visited,
+.comment .links.inline a,
+.comment .links.inline a:link,
+.comment .links.inline a:visited {
+  border-color: var(--bats-control-border);
+  color: var(--bats-control-text);
+}
+.links.inline:has(> li.book-add-child) a:hover,
+.links.inline:has(> li.book-add-child) a:focus,
+.links.inline:has(> li.book-view) a:hover,
+.links.inline:has(> li.book-view) a:focus,
+.comment .links.inline a:hover,
+.comment .links.inline a:focus {
+  background: var(--bats-raised);
+  border-color: var(--bats-control-border-hover);
+  color: #ffffff;
+}
+
+/* component/breadcrumb.css */
+.breadcrumb a,
+.breadcrumb a:link,
+.breadcrumb a:visited {
+  color: var(--bats-text-link);
+}
+.breadcrumb li:last-child a,
+.breadcrumb li:last-child span {
+  color: var(--bats-muted);
+}
+
+/* component/comment.css */
+.comment footer,
+.comment footer .permalink {
+  color: var(--bats-muted);
+}
+.comments .indented {
+  border-inline-start-color: var(--bats-line);
+}
+
+/* component/cards.css, teasers.css, search.css, recipes.css */
+.view-mode-teaser,
+.search-results > li {
+  border-color: var(--bats-line);
+}
+.search-results > li::before,
+.view-testimonials .views-field-body::before {
+  color: var(--bats-accent);
+}
+.search-snippet,
+.search-info {
+  color: var(--bats-muted);
+}
+.search-info a.username {
+  color: var(--bats-text-link);
+}
+.view-testimonials .views-grid-box {
+  background: var(--bats-wash);
+}
+
+/* component/pager.css */
+.pager-item a,
+.pager-current {
+  background: var(--color-card-bg, #151b3d);
+  color: var(--bats-text-link);
+}
+.pager-item a:hover,
+.pager-item a:focus,
+.pager-first a:hover,
+.pager-first a:focus,
+.pager-previous a:hover,
+.pager-previous a:focus,
+.pager-next a:hover,
+.pager-next a:focus,
+.pager-last a:hover,
+.pager-last a:focus {
+  background-color: var(--bats-wash);
+  border-color: var(--bats-accent);
+}
+.pager-current {
+  background-color: var(--bats-accent);
+  border-color: var(--bats-accent);
+  color: var(--button-text, #0b1026);
+}
+.pager-first a,
+.pager-previous a,
+.pager-next a,
+.pager-last a {
+  color: var(--bats-text-link);
+}
+
+/* component/progress.css */
+.progress .bar {
+  border-color: var(--bats-line);
+}
+.progress .filled {
+  background-color: var(--bats-accent);
+}
+
+/* component/vertical-tabs.css */
+.vertical-tabs {
+  background: var(--color-card-bg, #151b3d);
+}
+.vertical-tab-link strong,
+.vertical-tab-link .fieldset-legend,
+.vertical-tab-selected strong,
+.vertical-tab-selected .fieldset-legend {
+  color: var(--bats-text-link);
+}
+.vertical-tab-link .summary {
+  color: var(--bats-muted);
+}
+.vertical-tab-selected.vertical-tab-item,
+.vertical-tab-selected .vertical-tab-link {
+  background: var(--bats-raised);
+}
+
+/* component/tabledrag.css: the drag handle arrows are dark gray. */
+tr.draggable .handle,
+tr.draggable .handle .handle-inner {
+  background: var(--bats-control-text);
+}
+tr.draggable .handle:before {
+  border-bottom-color: var(--bats-control-text);
+}
+tr.draggable .handle:after {
+  border-top-color: var(--bats-control-text);
+}
+tr.draggable .handle .handle-inner:before {
+  border-left-color: var(--bats-control-text);
+}
+tr.draggable .handle .handle-inner:after {
+  border-right-color: var(--bats-control-text);
+}
+
+/* component/dialog.css, maintenance.css */
+.ui-dialog {
+  background: var(--color-card-bg, #151b3d);
+  color: var(--color-page-text, #ecebf5);
+  border-color: var(--bats-line);
+}
+.maintenance-container {
+  background: var(--color-card-bg, #151b3d);
+}
+.maintenance-container p,
+.maintenance-container .content {
+  color: var(--color-page-text, #ecebf5);
+}

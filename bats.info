@@ -7,3 +7,7 @@ base theme = opera
 ; Loaded after Opera's stylesheets.
 stylesheets[all][] = css/bats-variables.css
 stylesheets[all][] = css/bats.css
+
+scripts[] = js/bats.js
+
+settings[flying_bats] = 1

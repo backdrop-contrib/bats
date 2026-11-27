@@ -120,3 +120,23 @@ function bats_design_tokens_info_alter(array &$info, $theme_name) {
   // Remove Opera's static variables file and Bats' own.
   $info['variables_file'] = array('css/opera-variables.css', 'css/bats-variables.css');
 }
+
+/**
+ * Implements hook_preprocess_html().
+ *
+ * Adds the 'bats-flying' body class when the flying bats are turned on in the
+ * theme settings, and a tiny script in the head that applies a person's own
+ * choice to turn them off (kept in their browser) before the page is drawn,
+ * so there is no flash of flying bats.
+ */
+function bats_preprocess_html(&$variables) {
+  if (theme_get_setting('flying_bats', 'bats')) {
+    $variables['classes'][] = 'bats-flying';
+    backdrop_add_js("try{if(localStorage.getItem('bats-off')==='1'){document.documentElement.classList.add('bats-off');}}catch(e){}", array(
+      'type' => 'inline',
+      'scope' => 'header',
+      'group' => JS_LIBRARY,
+      'weight' => -1000,
+    ));
+  }
+}

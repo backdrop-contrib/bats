@@ -486,8 +486,8 @@ hr {
  * They flap (the transform) while they glide (the separate translate
  * property). They are fixed to the window, so they travel with the page as
  * it scrolls. */
-body::before,
-body::after {
+body.bats-flying::before,
+body.bats-flying::after {
   content: '';
   position: fixed;
   inset-block-start: 0;
@@ -499,11 +499,11 @@ body::after {
   mask: var(--bats-img-spread) center / contain no-repeat;
   animation: bats-glide-a 46s linear infinite, bats-flap 0.5s ease-in-out infinite alternate;
 }
-body::before {
+body.bats-flying::before {
   width: 3rem;
   height: 1.5rem;
 }
-body::after {
+body.bats-flying::after {
   width: 2rem;
   height: 1rem;
   animation-name: bats-glide-b, bats-flap;
@@ -531,16 +531,25 @@ body::after {
   to   { transform: scaleY(0.5); }
 }
 
+/* A person turned them off with the footer link (see js/bats.js), or their
+ * device is set to reduce motion, or the page is printed. */
+html.bats-off body.bats-flying::before,
+html.bats-off body.bats-flying::after {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  body::before,
-  body::after {
+  body.bats-flying::before,
+  body.bats-flying::after,
+  .bats-toggle-wrapper {
     display: none;
   }
 }
 
 @media print {
-  body::before,
-  body::after,
+  body.bats-flying::before,
+  body.bats-flying::after,
+  .bats-toggle-wrapper,
   .l-footer::before {
     display: none;
   }
@@ -598,4 +607,25 @@ body::after {
   .bats-fly {
     animation: none;
   }
+}
+
+/* The footer link that turns the flying bats off. */
+.bats-toggle-wrapper {
+  clear: both;
+  padding-top: 1rem;
+  text-align: end;
+}
+.bats-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary-link, #f2e6b1);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.bats-toggle:hover,
+.bats-toggle:focus {
+  text-decoration: none;
 }

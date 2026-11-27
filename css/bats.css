@@ -427,19 +427,26 @@ div.messages.info:before {
   --bats-img-spread: url(../images/bat-spread.svg);
   --bats-img-hanging: url(../images/bat-hanging.svg);
   --bats-img-divider: url(../images/bat-divider.svg);
+  /* Scales the roosting bats down on small screens. */
+  --bats-s: 1;
+}
+@media (max-width: 40em) {
+  :root {
+    --bats-s: 0.65;
+  }
 }
 
-/* Bats roosting along the top edge of the footer. */
+/* Bats hanging upside down along the top edge of the footer. */
 .l-footer {
   position: relative;
-  padding-top: 4rem;
+  padding-top: calc(3.2rem * var(--bats-s, 1));
 }
 .l-footer::before {
   content: '';
   position: absolute;
   inset-block-start: 0;
   inset-inline: 0;
-  height: 3.2rem;
+  height: calc(2.4rem * var(--bats-s, 1));
   background-color: var(--color-bats, #5a63ad);
   pointer-events: none;
   -webkit-mask-image: var(--bats-img-hanging), var(--bats-img-hanging), var(--bats-img-hanging), var(--bats-img-hanging), var(--bats-roost-5, var(--bats-img-hanging)), var(--bats-img-hanging), var(--bats-img-hanging), var(--bats-img-hanging);
@@ -448,32 +455,33 @@ div.messages.info:before {
   mask-repeat: no-repeat;
   -webkit-mask-position: 5% 0, 16% 0, 27% 0, 42% 0, 57% 0, 70% 0, 84% 0, 95% 0;
   mask-position: 5% 0, 16% 0, 27% 0, 42% 0, 57% 0, 70% 0, 84% 0, 95% 0;
-  -webkit-mask-size: auto 2.2rem, auto 2.9rem, auto 1.9rem, auto 2.5rem, auto 2.1rem, auto 3rem, auto 2rem, auto 2.4rem;
-  mask-size: auto 2.2rem, auto 2.9rem, auto 1.9rem, auto 2.5rem, auto 2.1rem, auto 3rem, auto 2rem, auto 2.4rem;
+  -webkit-mask-size: auto calc(1.6rem * var(--bats-s, 1)), auto calc(2.1rem * var(--bats-s, 1)), auto calc(1.4rem * var(--bats-s, 1)), auto calc(1.8rem * var(--bats-s, 1)), auto calc(1.5rem * var(--bats-s, 1)), auto calc(2.2rem * var(--bats-s, 1)), auto calc(1.4rem * var(--bats-s, 1)), auto calc(1.7rem * var(--bats-s, 1));
+  mask-size: auto calc(1.6rem * var(--bats-s, 1)), auto calc(2.1rem * var(--bats-s, 1)), auto calc(1.4rem * var(--bats-s, 1)), auto calc(1.8rem * var(--bats-s, 1)), auto calc(1.5rem * var(--bats-s, 1)), auto calc(2.2rem * var(--bats-s, 1)), auto calc(1.4rem * var(--bats-s, 1)), auto calc(1.7rem * var(--bats-s, 1));
 }
 
-/* Easter egg: the fifth roosting bat (57% across, 2.1rem tall) is a real
- * element when the flying bats are on (see js/bats.js), so it can fly away
- * when someone hovers over it. The footer's mask layer for it is switched off
- * while the element stands in. Physical `left` is used on purpose: mask
- * positions are physical, and the element must sit exactly over the layer. */
+/* Easter egg: the fifth roosting bat (57% across, 1.5rem tall) is a real
+ * element when the animated effects are on (see js/bats.js), so it can fly
+ * away when someone hovers over it. The footer's mask layer for it is
+ * switched off while the element stands in. Physical `left` is used on
+ * purpose: mask positions are physical, and the element must sit exactly
+ * over the layer. The image is 64:30, so 1.5rem tall is 3.2rem wide. */
 .l-footer.bats-egg-ready {
   --bats-roost-5: none;
 }
 .bats-egg {
   position: absolute;
   inset-block-start: 0;
-  left: calc((100% - 1.909rem) * 0.57 - 0.4rem);
-  width: 2.709rem;
-  height: 2.5rem;
+  left: calc((100% - 3.2rem * var(--bats-s, 1)) * 0.57 - 0.4rem);
+  width: calc(3.2rem * var(--bats-s, 1) + 0.8rem);
+  height: calc(1.5rem * var(--bats-s, 1) + 0.4rem);
 }
 .bats-egg::before {
   content: '';
   position: absolute;
   inset-block-start: 0;
   left: 0.4rem;
-  width: 1.909rem;
-  height: 2.1rem;
+  width: calc(3.2rem * var(--bats-s, 1));
+  height: calc(1.5rem * var(--bats-s, 1));
   background-color: var(--color-bats, #5a63ad);
   -webkit-mask: var(--bats-img-hanging) center / contain no-repeat;
   mask: var(--bats-img-hanging) center / contain no-repeat;

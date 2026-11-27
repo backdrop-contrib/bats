@@ -4,6 +4,8 @@ Bats is a novelty theme for Backdrop CMS: lots of bats, a dark night-sky look, a
 
 All of the bats are original drawings. Bats is not affiliated with, and does not use any logo, name or typeface from, any comic or film character.
 
+![A page in the Bats theme: a dark night sky with stars, bat bullets, a bat divider and bats hanging along the footer.](screenshot.png)
+
 ## Status
 
 Early development. Feedback and bug reports are welcome.
@@ -60,6 +62,7 @@ Bugs and feature requests should be reported in the [issue queue](https://github
 
 - Created for Backdrop CMS by Tim Erickson.
 - Built on the Opera theme.
+- Development supported by Simplo (by Triplo) - https://simplo.site
 
 ## License
 

@@ -1,6 +1,7 @@
 /**
  * @file
- * Adds a footer link that lets a person turn the flying bats off and on.
+ * Bats behaviors: a footer link that lets a person turn the flying bats off
+ * and on, and an easter egg (one roosting bat flies away when touched).
  *
  * The choice is kept in the browser (localStorage, key 'bats-off'). A small
  * script in the head applies it before the page is drawn; see
@@ -60,6 +61,67 @@
         });
 
         $(this).append($('<div class="bats-toggle-wrapper"></div>').append($button));
+      });
+    }
+  };
+
+  /**
+   * Easter egg: the fifth roosting bat in the footer flies away when someone
+   * hovers over it (or taps it), and comes back to the roost 20 seconds later.
+   *
+   * Only when the flying bats are on in the theme settings and the device is
+   * not set to reduce motion. The person's own off switch is handled in CSS.
+   */
+  Backdrop.behaviors.batsEgg = {
+    attach: function (context, settings) {
+      if (!$('body').hasClass('bats-flying')) {
+        return;
+      }
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+
+      $('.l-footer', context).once('bats-egg', function () {
+        var $footer = $(this);
+
+        function addBat(returning) {
+          var $egg = $('<div class="bats-egg" aria-hidden="true"></div>');
+          var awake = false;
+
+          if (returning) {
+            $egg.addClass('bats-egg-return').one('animationend', function () {
+              $egg.removeClass('bats-egg-return');
+            });
+          }
+
+          $egg.on('mouseenter touchstart click', function () {
+            if (awake) {
+              return;
+            }
+            awake = true;
+            // Start as a flying bat at the roost's position, in window coordinates.
+            var rect = $egg[0].getBoundingClientRect();
+            var rem = parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
+            $egg.removeClass('bats-egg-return').addClass('bats-egg-awake').css({
+              top: Math.round(rect.top) + 'px',
+              left: Math.round(rect.left + rect.width / 2 - 1.6 * rem) + 'px'
+            });
+          });
+
+          $egg.on('animationend', function (event) {
+            if (event.originalEvent && event.originalEvent.animationName === 'bats-egg-away') {
+              $egg.remove();
+              window.setTimeout(function () {
+                addBat(true);
+              }, 20000);
+            }
+          });
+
+          $footer.append($egg);
+        }
+
+        $footer.addClass('bats-egg-ready');
+        addBat(false);
       });
     }
   };

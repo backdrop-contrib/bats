@@ -77,11 +77,11 @@
           <circle cx="188" cy="118" r="15" class="bats-crater"/>
           <circle cx="150" cy="128" r="7" class="bats-crater"/>
           <circle cx="182" cy="76" r="6" class="bats-crater"/>
-          <use href="#bats-bat" class="bats-fly bats-fly-1 bats-dark" x="112" y="72" width="76" height="36"/>
-          <use href="#bats-bat" class="bats-fly bats-fly-2 bats-dark" x="196" y="52" width="38" height="18"/>
-          <use href="#bats-bat" class="bats-fly bats-fly-3" x="52" y="132" width="44" height="21"/>
-          <use href="#bats-bat" class="bats-fly bats-fly-4" x="238" y="142" width="30" height="14"/>
-          <use href="#bats-bat" class="bats-fly bats-fly-5" x="30" y="40" width="24" height="11"/>
+          <use href="#bats-bat" xlink:href="#bats-bat" class="bats-fly bats-fly-1 bats-dark" x="112" y="72" width="76" height="36"/>
+          <use href="#bats-bat" xlink:href="#bats-bat" class="bats-fly bats-fly-2 bats-dark" x="196" y="52" width="38" height="18"/>
+          <use href="#bats-bat" xlink:href="#bats-bat" class="bats-fly bats-fly-3" x="52" y="132" width="44" height="21"/>
+          <use href="#bats-bat" xlink:href="#bats-bat" class="bats-fly bats-fly-4" x="238" y="142" width="30" height="14"/>
+          <use href="#bats-bat" xlink:href="#bats-bat" class="bats-fly bats-fly-5" x="30" y="40" width="24" height="11"/>
         </svg>
       </div>
 

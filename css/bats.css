@@ -913,3 +913,30 @@ body.bats-404 .l-content::before {
   from { translate: 0 0.4rem; }
   to   { translate: 0 -0.5rem; }
 }
+
+/* ==========================================================================
+ * Bat icons in front of a few system headings: "Comments", "Add comment"
+ * (a roosting bat, ready to write) and "Search results". Static, so they stay
+ * when the animated effects are off. Colored by the --color-bats token.
+ * To add one, give the heading's selector to the group below.
+ * ========================================================================== */
+
+.comments > h2.title::before,
+h2:has(+ ol.search-results)::before {
+  content: '';
+  display: inline-block;
+  width: 1.3em;
+  height: 0.62em;
+  margin-inline-end: 0.45em;
+  vertical-align: 0.05em;
+  background-color: var(--color-bats, #5a63ad);
+  -webkit-mask: var(--bats-img-spread) center / contain no-repeat;
+  mask: var(--bats-img-spread) center / contain no-repeat;
+}
+.comments > h2.title.comment-form::before {
+  width: 0.9em;
+  height: 1em;
+  vertical-align: -0.05em;
+  -webkit-mask-image: var(--bats-img-hanging);
+  mask-image: var(--bats-img-hanging);
+}

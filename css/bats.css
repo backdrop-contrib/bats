@@ -21,3 +21,9 @@ body {
   background-color: var(--color-page-bg, #0d1229);
   color: var(--color-page-text, #ecebf5);
 }
+
+/* Opera hardcodes white card boxes. Use a surface a little lighter than the
+ * cards block behind them. */
+.view-promoted-cards .views-grid-box {
+  background-color: color-mix(in srgb, white 7%, var(--color-card-bg, #151b3d));
+}

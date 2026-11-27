@@ -181,22 +181,38 @@ select.form-select:focus {
 a:active {
   background: var(--bats-wash);
 }
-input.form-submit,
-button.form-submit,
-.button,
-.button:link,
-.button:visited {
+input.form-submit:not(.button-primary):not(.button-secondary):not(.button-danger),
+button.form-submit:not(.button-primary):not(.button-secondary):not(.button-danger),
+.button:not(.button-primary):not(.button-secondary):not(.button-danger),
+.button:not(.button-primary):not(.button-secondary):not(.button-danger):link,
+.button:not(.button-primary):not(.button-secondary):not(.button-danger):visited {
   color: var(--bats-accent);
   border-color: var(--bats-accent);
 }
-input.form-submit:hover,
-input.form-submit:focus,
-button.form-submit:hover,
-button.form-submit:focus,
-.button:hover,
-.button:focus {
+input.form-submit:not(.button-primary):not(.button-secondary):not(.button-danger):hover,
+input.form-submit:not(.button-primary):not(.button-secondary):not(.button-danger):focus,
+button.form-submit:not(.button-primary):not(.button-secondary):not(.button-danger):hover,
+button.form-submit:not(.button-primary):not(.button-secondary):not(.button-danger):focus,
+.button:not(.button-primary):not(.button-secondary):not(.button-danger):hover,
+.button:not(.button-primary):not(.button-secondary):not(.button-danger):focus {
   color: var(--button-text, #0b1026);
   background: var(--bats-accent);
+}
+
+/* Text inputs: match the card color instead of the browser's dark gray. */
+input.form-autocomplete,
+input.form-text,
+input.form-tel,
+input.form-date,
+input.form-time,
+input.form-email,
+input.form-url,
+input.form-color,
+input.form-number,
+input.form-search,
+textarea.form-textarea {
+  background-color: var(--color-card-bg, #151b3d);
+  color: var(--color-page-text, #ecebf5);
 }
 
 /* component/book.css */

@@ -125,19 +125,25 @@ function bats_design_tokens_info_alter(array &$info, $theme_name) {
  * Implements hook_preprocess_page().
  *
  * Backdrop has no html preprocess hook; the page's classes become the body's
- * classes. Adds the 'bats-flying' body class when the flying bats are turned on in the
- * theme settings, and a tiny script in the head that applies a person's own
- * choice to turn them off (kept in their browser) before the page is drawn,
- * so there is no flash of flying bats.
+ * classes. Adds:
+ * - 'bats-effects' when the animated effects are turned on in the theme
+ *   settings, plus a tiny script in the head that applies a person's own
+ *   choice to turn them off (kept in their browser) before the page is
+ *   drawn, so there is no flash of flying bats.
+ * - 'bats-404' on "page not found" pages, for the lost-bats decoration.
  */
 function bats_preprocess_page(&$variables) {
-  if (theme_get_setting('flying_bats', 'bats')) {
-    $variables['classes'][] = 'bats-flying';
+  if (theme_get_setting('animated_effects', 'bats')) {
+    $variables['classes'][] = 'bats-effects';
     backdrop_add_js("try{if(localStorage.getItem('bats-off')==='1'){document.documentElement.classList.add('bats-off');}}catch(e){}", array(
       'type' => 'inline',
       'scope' => 'header',
       'group' => JS_LIBRARY,
       'weight' => -1000,
     ));
+  }
+
+  if (strpos((string) backdrop_get_http_header('status'), '404') === 0) {
+    $variables['classes'][] = 'bats-404';
   }
 }

@@ -1,7 +1,7 @@
 /**
  * @file
- * Bats behaviors: a footer link that lets a person turn the flying bats off
- * and on, and an easter egg (one roosting bat flies away when touched).
+ * Bats behaviors: a switch in the header that lets a person turn the animated bat
+ * effects off and on, and an easter egg (one roosting bat flies away when touched).
  *
  * The choice is kept in the browser (localStorage, key 'bats-off'). A small
  * script in the head applies it before the page is drawn; see
@@ -33,34 +33,40 @@
   Backdrop.behaviors.batsToggle = {
     attach: function (context, settings) {
       // Only when the flying bats are on in the theme settings.
-      if (!$('body').hasClass('bats-flying')) {
+      if (!$('body').hasClass('bats-effects')) {
         return;
       }
 
-      $('.l-footer-inner', context).once('bats-toggle', function () {
+      $('.l-header', context).once('bats-toggle', function () {
         var $html = $('html');
-        var $button = $('<button type="button" class="bats-toggle"></button>');
+        var $switch = $('<button type="button" class="bats-toggle" role="switch"></button>');
+        var $state = $('<span class="bats-toggle-state" aria-hidden="true"></span>');
 
-        function label() {
+        // The visible label is "Bat effects" plus On or Off; the icon is
+        // drawn by CSS. On narrow screens only the icon shows.
+        $switch.append('<span class="bats-toggle-icon" aria-hidden="true"></span>')
+          .append($('<span class="bats-toggle-text"></span>').text(Backdrop.t('Bat effects') + ': ').append($state));
+
+        function update() {
           var off = $html.hasClass('bats-off');
-          $button
-            .text(off ? Backdrop.t('Turn the flying bats on') : Backdrop.t('Turn the flying bats off'))
-            .attr('aria-pressed', off ? 'true' : 'false');
+          $state.text(off ? Backdrop.t('Off') : Backdrop.t('On'));
+          $switch.attr('aria-checked', off ? 'false' : 'true')
+            .attr('title', off ? Backdrop.t('Turn the bat effects on') : Backdrop.t('Turn the bat effects off'));
         }
 
         // The head script covers browsers where storage works; this covers the
         // case where it was written before this page loaded.
         $html.toggleClass('bats-off', batsStore() || $html.hasClass('bats-off'));
-        label();
+        update();
 
-        $button.on('click', function () {
+        $switch.on('click', function () {
           var off = !$html.hasClass('bats-off');
           $html.toggleClass('bats-off', off);
           batsStore(off);
-          label();
+          update();
         });
 
-        $(this).append($('<div class="bats-toggle-wrapper"></div>').append($button));
+        $(this).append($('<div class="bats-toggle-wrapper"></div>').append($switch));
       });
     }
   };
@@ -74,7 +80,7 @@
    */
   Backdrop.behaviors.batsEgg = {
     attach: function (context, settings) {
-      if (!$('body').hasClass('bats-flying')) {
+      if (!$('body').hasClass('bats-effects')) {
         return;
       }
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

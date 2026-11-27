@@ -10,4 +10,4 @@ stylesheets[all][] = css/bats.css
 
 scripts[] = js/bats.js
 
-settings[flying_bats] = 1
+settings[animated_effects] = 1

@@ -15,7 +15,7 @@ Early development. Feedback and bug reports are welcome.
 - **A dark night-sky palette** ("Midnight Cave"): deep blues and violets, moonlight text and ember-orange buttons, with strong contrast between text and background.
 - **Bangers headings** (a comic-book display font from Google Fonts) with Lato for body text.
 - **Bats everywhere:**
-  - sleeping bats hanging along the top of the footer
+  - bats hanging upside down along the top of the footer
   - bat bullets in body-text lists, and a bat in the middle of horizontal rules
   - a bat icon in the message boxes (status, warning, error, info)
   - small bat icons before the "Comments", "Add comment" and "Search results" headings
@@ -36,7 +36,7 @@ Early development. Feedback and bug reports are welcome.
 
 ## Settings
 
-- **Show animated bat effects** (on the Bats settings page): turns the flying bats, stars, pings and peeking bats on or off for the whole site. On by default. The sleeping bats, bullets, dividers and other still decorations always stay.
+- **Show animated bat effects** (on the Bats settings page): turns the flying bats, stars, pings and peeking bats on or off for the whole site. On by default. The hanging bats, bullets, dividers and other still decorations always stay.
 - **Bat color** (in Design Tokens): the color of every bat.
 - **Page background and text** (in Design Tokens): the dark page colors that Opera does not have.
 

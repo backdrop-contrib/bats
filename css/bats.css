@@ -392,3 +392,12 @@ tr.draggable .handle .handle-inner:after {
 .maintenance-container .content {
   color: var(--color-page-text, #ecebf5);
 }
+
+/* Message icons: keep Opera's message colors and swap the icon for a bat. The
+ * colored strip comes from core, which sets the icon as a background image. */
+div.messages.status:before,
+div.messages.warning:before,
+div.messages.error:before,
+div.messages.info:before {
+  background-image: url(../images/bat-message.svg);
+}

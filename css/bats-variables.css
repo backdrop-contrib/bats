@@ -1,11 +1,11 @@
 /*
  * Default CSS custom property values for Bats (the Midnight Cave palette).
  *
- * Fallback for when the Design Tokens module is not active. When it is, it
- * removes this file and Opera's opera-variables.css and injects a :root {}
- * block with the configured values.
- *
- * These values must match bats_palette() in template.php.
+ * The one place Bats' token defaults are written. Without the Design Tokens
+ * module, the browser uses these values directly (they override Opera's
+ * opera-variables.css). With it, the module reads its defaults from this
+ * file and Opera's, removes both from the page and injects a :root {} block
+ * with the configured values.
  */
 
 :root {
@@ -34,6 +34,7 @@
   --color-text-inverted: #ecebf5;
 
   --color-card-bg:      #151b3d;
+  --color-card-text:    #ecebf5;
   --color-page-bg:      #0d1229;
   --color-page-text:    #ecebf5;
   --color-bats:         #5a63ad;

@@ -48,7 +48,7 @@ People can turn the animated effects off for themselves with the **Bat effects**
 
 - The bats are SVG files in `images/`, colored through CSS masks, so they follow the Bat color token.
 - To add a bat icon before another heading, add its selector to the last group in `css/bats.css`.
-- `css/bats-variables.css` holds the default values for use when Design Tokens is not enabled. It has to match `bats_palette()` in `template.php`.
+- `css/bats-variables.css` holds Bats' default values. The browser uses it when Design Tokens is not enabled, and Design Tokens reads its defaults from it when it is.
 
 ## Issues
 
